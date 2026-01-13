@@ -1,0 +1,37 @@
+// ======================
+// PALETA DE COLORES
+// ======================
+
+// Colores primarios
+$color-primary: #3B82F6;
+$color-primary-hover: #2563EB;
+$color-primary-light: #DBEAFE;
+
+// Colores secundarios
+$color-secondary: #6B7280;
+$color-secondary-hover: #4B5563;
+$color-secondary-light: #F3F4F6;
+
+// Estados
+$color-success: #10B981;
+$color-error: #EF4444;
+$color-warning: #F59E0B;
+
+// Escala de grises
+$color-white: #FFFFFF;
+$color-gray-100: #F3F4F6;
+$color-gray-200: #E5E7EB;
+$color-gray-300: #D1D5DB;
+$color-gray-400: #9CA3AF;
+$color-gray-500: #6B7280;
+$color-gray-600: #4B5563;
+$color-gray-700: #374151;
+$color-gray-800: #1F2937;
+$color-gray-900: #111827;
+$color-black: #000000;
+
+// Texto
+$color-text-primary: $color-gray-900;
+$color-text-secondary: $color-gray-600;
+$color-text-disabled: $color-gray-400;
+$color-text-inverse: $color-white;

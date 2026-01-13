@@ -1,0 +1,74 @@
+@use '../../../ds-tokens/src/lib/styles' as tokens;
+
+.profile-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 80vh;
+}
+
+.profile-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: tokens.$spacing-lg;
+}
+
+.profile-avatar {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin-bottom: tokens.$spacing-md;
+  border: 4px solid tokens.$color-primary-light;
+}
+
+.profile-name {
+  font-size: tokens.$font-size-2xl;
+  font-weight: tokens.$font-weight-bold;
+  color: tokens.$color-text-primary;
+  margin-bottom: tokens.$spacing-xs;
+}
+
+.profile-username {
+  font-size: tokens.$font-size-base;
+  color: tokens.$color-text-secondary;
+}
+
+.profile-bio {
+  text-align: center;
+  color: tokens.$color-text-secondary;
+  line-height: tokens.$line-height-relaxed;
+  margin-bottom: tokens.$spacing-lg;
+}
+
+.profile-stats {
+  display: flex;
+  justify-content: space-around;
+  padding: tokens.$spacing-md 0;
+  border-top: 1px solid tokens.$color-gray-200;
+  border-bottom: 1px solid tokens.$color-gray-200;
+  margin-bottom: tokens.$spacing-lg;
+}
+
+.stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.stat-value {
+  font-size: tokens.$font-size-xl;
+  font-weight: tokens.$font-weight-bold;
+  color: tokens.$color-text-primary;
+}
+
+.stat-label {
+  font-size: tokens.$font-size-sm;
+  color: tokens.$color-text-secondary;
+}
+
+lib-button {
+  display: flex;
+  justify-content: center;
+}

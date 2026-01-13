@@ -1,59 +1,97 @@
-# FrontendChallenge
+# Frontend Challenge - Arquitectura y Design System
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.0.5.
+Solución técnica que implementa una arquitectura modular con Angular, compuesta por:
 
-## Development server
+- **ds-tokens**: Librería de Design Tokens (colores, espaciados, tipografía)
+- **ui-library**: Librería de componentes UI (Button, Card)
+- **core-app**: Aplicación de demostración (Perfil de Usuario)
 
-To start a local development server, run:
+## Requisitos previos
 
+- Node.js (v18 o superior)
+- Angular CLI (v17 o superior)
+
+## Instalación
+
+1. Clonar el repositorio:
 ```bash
-ng serve
+git clone <url-del-repositorio>
+cd frontend-challenge
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
-
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
-
+2. Instalar dependencias:
 ```bash
-ng generate component component-name
+npm install
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
-
+## Ejecución en desarrollo
 ```bash
-ng generate --help
+ng serve core-app
 ```
 
-## Building
+Abrir en el navegador: `http://localhost:4200`
 
-To build the project run:
-
-```bash
-ng build
+## Estructura del proyecto
+```
+frontend-challenge/
+├── projects/
+│   ├── ds-tokens/          # Design Tokens
+│   │   └── src/lib/styles/
+│   │       ├── _colors.scss
+│   │       ├── _spacing.scss
+│   │       ├── _typography.scss
+│   │       └── _index.scss
+│   │
+│   ├── ui-library/         # Componentes UI
+│   │   └── src/lib/
+│   │       ├── button/
+│   │       └── card/
+│   │
+│   └── core-app/           # Aplicación
+│       └── src/app/
 ```
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+## Componentes
 
-## Running unit tests
+### Button
 
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
+Botón reutilizable con múltiples variantes y estados.
 
-```bash
-ng test
+**Inputs:**
+| Input | Tipo | Default | Descripción |
+|-------|------|---------|-------------|
+| `variant` | `'primary' \| 'secondary' \| 'ghost'` | `'primary'` | Variante visual |
+| `disabled` | `boolean` | `false` | Estado deshabilitado |
+| `loading` | `boolean` | `false` | Estado de carga |
+| `type` | `'button' \| 'submit' \| 'reset'` | `'button'` | Tipo de botón HTML |
+
+**Uso:**
+```html
+<lib-button variant="primary" [loading]="isLoading">
+  Guardar
+</lib-button>
 ```
 
-## Running end-to-end tests
+### Card
 
-For end-to-end (e2e) testing, run:
+Contenedor genérico con elevación configurable y content projection.
 
-```bash
-ng e2e
+**Inputs:**
+| Input | Tipo | Default | Descripción |
+|-------|------|---------|-------------|
+| `elevation` | `'none' \| 'sm' \| 'md' \| 'lg'` | `'md'` | Nivel de sombra |
+
+**Uso:**
+```html
+<lib-card elevation="lg">
+  <h2>Título</h2>
+  <p>Contenido aquí...</p>
+</lib-card>
 ```
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
+## Tecnologías utilizadas
 
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+- Angular 17+ (Standalone Components)
+- TypeScript
+- SCSS
+- Design Tokens

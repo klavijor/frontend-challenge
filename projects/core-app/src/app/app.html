@@ -1,0 +1,40 @@
+<div class="profile-container">
+  <lib-card elevation="lg">
+    <div class="profile-header">
+      <img
+        class="profile-avatar"
+        src="https://i.pravatar.cc/150?img=12"
+        alt="Foto de perfil"
+      />
+      <h1 class="profile-name">Kevin Clavijo</h1>
+      <p class="profile-username">@klavijorangel</p>
+    </div>
+
+    <p class="profile-bio">
+      Desarrollador Frontend apasionado por crear interfaces increíbles.
+    </p>
+
+    <div class="profile-stats">
+      <div class="stat">
+        <span class="stat-value">142</span>
+        <span class="stat-label">Publicaciones</span>
+      </div>
+      <div class="stat">
+        <span class="stat-value">8.5k</span>
+        <span class="stat-label">Seguidores</span>
+      </div>
+      <div class="stat">
+        <span class="stat-value">265</span>
+        <span class="stat-label">Siguiendo</span>
+      </div>
+    </div>
+
+    <lib-button
+      [variant]="isFollowing() ? 'secondary' : 'primary'"
+      [loading]="isLoading()"
+      (click)="toggleFollow()"
+    >
+      {{ isFollowing() ? 'Siguiendo' : 'Seguir' }}
+    </lib-button>
+  </lib-card>
+</div>

@@ -1,0 +1,19 @@
+@use '../../ds-tokens/src/lib/styles/' as tokens;
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: tokens.$font-family-base;
+  font-size: tokens.$font-size-base;
+  line-height: tokens.$line-height-base;
+  color: tokens.$color-text-primary;
+  background-color: tokens.$color-gray-100;
+  min-height: 100vh;
+  padding: tokens.$spacing-xl;
+}

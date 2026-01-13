@@ -1,0 +1,14 @@
+<button
+  [type]="type"
+  [disabled]="disabled || loading"
+  [class]="'btn btn-' + variant"
+  [class.btn-loading]="loading"
+>
+  <span class="btn-content">
+    <ng-content></ng-content>
+  </span>
+
+  @if (loading) {
+    <span class="btn-spinner"></span>
+  }
+</button>
